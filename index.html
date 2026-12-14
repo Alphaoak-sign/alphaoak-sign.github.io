@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Oak Sign</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%231B4B52'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23C9973F' stroke-width='3'/><circle cx='16' cy='16' r='5' fill='white'/></svg>">
+<style>
+html,body{margin:0;height:100%;font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;background:#F3F6F5;color:#0F2328}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+.gate{max-width:380px;margin:14vh auto 0;background:#fff;border:1px solid #E4E7EE;border-radius:18px;padding:30px;box-shadow:0 10px 40px rgba(15,35,40,.10)}
+.gate h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.gate p{margin:0 0 18px;color:#4A5068}
+input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #E4E7EE;border-radius:12px;font:inherit}
+input:focus{outline:none;border-color:#1B4B52}
+button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:999px;background:#1B4B52;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+button:hover{background:#12373C}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><svg width="34" height="34" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1B4B52"/><circle cx="16" cy="16" r="10" fill="none" stroke="#C9973F" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="#fff"/></svg><div><h1>Alpha Oak Sign</h1><div style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4A5A5E">Alpha Oak Partners</div></div></div>
+  <p>Enter your team code to open the workspace. You only need to do this once on each computer.</p>
+  <form id="f"><input id="code" autocomplete="off" placeholder="Team code" aria-label="Team code" required><button type="submit">Open workspace</button></form>
+</div>
+<script>
+var APP = 'https://script.google.com/macros/s/AKfycbwhYM5L8AFu0e06SmZ7aCyp-QmhQsOzyWHcsrgUo_cwcS4anbDV6Bv5bTKDY7IXkWwZhg/exec';
+var KEY = 'alphaoak-sign-team-code';
+var q = new URLSearchParams(location.search);
+function show(src){ var f = document.createElement('iframe'); f.setAttribute('credentialless', ''); f.src = src; f.title = 'Alpha Oak Sign'; f.allow = 'clipboard-write'; document.body.appendChild(f); }
+function get(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+function put(v){ try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+if (q.get('r') && q.get('t')) {
+  show(APP + '?r=' + encodeURIComponent(q.get('r')) + '&t=' + encodeURIComponent(q.get('t')));
+} else {
+  if (q.has('reset')) put(null);
+  if (q.get('k')) put(q.get('k').trim());
+  if (q.has('k') || q.has('reset')) history.replaceState(null, '', location.pathname);
+  var k = get();
+  if (k) show(APP + '?k=' + encodeURIComponent(k));
+  else {
+    document.getElementById('gate').hidden = false;
+    document.getElementById('f').onsubmit = function(e){ e.preventDefault(); var v = document.getElementById('code').value.trim(); if (!v) return; put(v); document.getElementById('gate').hidden = true; show(APP + '?k=' + encodeURIComponent(v)); };
+  }
+}
+</script>
+</body>
+</html>
